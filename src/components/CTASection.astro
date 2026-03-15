@@ -1,0 +1,39 @@
+---
+interface Props {
+  headline?: string;
+  subheadline?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  variant?: 'navy' | 'gold';
+}
+
+const {
+  headline = 'Ready to Manufacture With Confidence?',
+  subheadline = 'Get a free consultation and quote from our team. We\'ll walk you through our certifications, capabilities, and process.',
+  ctaLabel = 'Get a Free Quote',
+  ctaHref = '/contact',
+  secondaryLabel = 'Call (786) 370-5250',
+  secondaryHref = 'tel:+17863705250',
+  variant = 'navy',
+} = Astro.props;
+---
+
+<section class={`section-padding ${variant === 'navy' ? 'gradient-navy' : 'bg-gold-50'}`}>
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class={`mb-4 ${variant === 'navy' ? 'text-white' : 'text-navy'}`}>{headline}</h2>
+    <p class={`text-lg mb-10 max-w-2xl mx-auto ${variant === 'navy' ? 'text-slate-300' : 'text-slate-600'}`}>
+      {subheadline}
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href={ctaHref} class={variant === 'navy' ? 'btn-gold' : 'btn-navy'}>
+        {ctaLabel}
+        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <a href={secondaryHref} class={variant === 'navy' ? 'btn-outline' : 'btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white'}>
+        {secondaryLabel}
+      </a>
+    </div>
+  </div>
+</section>

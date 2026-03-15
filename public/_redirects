@@ -1,0 +1,6 @@
+# Redirect www to non-www
+https://www.certifiednutralabs.com/* https://certifiednutralabs.com/:splat 301!
+
+# Old URL redirects (add as needed)
+/home /  301
+/services /services/contract-manufacturing 301

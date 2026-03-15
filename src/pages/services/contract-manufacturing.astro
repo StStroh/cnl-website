@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+import FAQ from '../../components/FAQ.astro';
+
+const siteUrl = 'https://certifiednutralabs.com';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What dosage forms do you manufacture?", "acceptedAnswer": { "@type": "Answer", "text": "We manufacture capsules (two-piece hard shell), tablets (compressed and coated), powders (bulk and single-serve), and stick packs. Each dosage form is produced under our triple NSF-certified GMP protocols." }},
+    { "@type": "Question", "name": "What are your minimum order quantities?", "acceptedAnswer": { "@type": "Answer", "text": "MOQs depend on the dosage form, formula complexity, and packaging requirements. We work with startups and established brands alike. Contact us for a custom quote tailored to your project." }},
+    { "@type": "Question", "name": "How long does a typical production run take?", "acceptedAnswer": { "@type": "Answer", "text": "Lead times vary by product complexity, but most projects complete in 6-10 weeks from confirmed formula to shipped product. Rush timelines may be available depending on current capacity." }},
+    { "@type": "Question", "name": "Do you provide Certificates of Analysis (COAs)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every batch produced at CNL receives a comprehensive Certificate of Analysis from our in-house HPLC and ICP-MS laboratories, documenting identity, potency, purity, and heavy metals testing results." }},
+  ]
+};
+
+const faqs = [
+  { question: "What dosage forms do you manufacture?", answer: "We manufacture <strong>capsules</strong> (two-piece hard shell), <strong>tablets</strong> (compressed and coated), <strong>powders</strong> (bulk and single-serve), and <strong>stick packs</strong>. Each dosage form is produced under our triple NSF-certified GMP protocols." },
+  { question: "What are your minimum order quantities?", answer: "MOQs depend on the dosage form, formula complexity, and packaging requirements. We work with startups and established brands alike. <a href='/contact' class='text-gold hover:underline'>Contact us</a> for a custom quote tailored to your project." },
+  { question: "How long does a typical production run take?", answer: "Lead times vary by product complexity, but most projects complete in <strong>6–10 weeks</strong> from confirmed formula to shipped product. Rush timelines may be available depending on current capacity." },
+  { question: "Do you provide Certificates of Analysis (COAs)?", answer: "Yes. Every batch produced at CNL receives a comprehensive Certificate of Analysis from our in-house <strong>HPLC and ICP-MS</strong> laboratories, documenting identity, potency, purity, and heavy metals testing results." },
+];
+
+const dosageForms = [
+  { name: 'Capsules', desc: 'Two-piece hard shell capsules in vegetarian (HPMC) and gelatin options. Custom colors, sizes 00–4.', icon: '💊' },
+  { name: 'Tablets', desc: 'Compressed and film-coated tablets. Single-layer and bi-layer configurations available.', icon: '🔘' },
+  { name: 'Powders', desc: 'Bulk powder blending in flavored and unflavored formulations. Precision mixing for uniform dosing.', icon: '🥄' },
+  { name: 'Stick Packs', desc: 'Single-serve powder sachets ideal for on-the-go convenience. Custom sizes and flavor profiles.', icon: '📦' },
+];
+---
+
+<BaseLayout
+  title="Contract Supplement Manufacturing | NSF Certified - Certified Nutra Labs"
+  description="NSF-certified contract supplement manufacturing in Florida. Capsules, tablets, powders, stick packs. In-house labs, triple NSF certifications. Get a free quote today."
+  schema={[faqSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/contract-manufacturing' },
+    { name: 'Contract Manufacturing', url: '/services/contract-manufacturing' },
+  ]}
+>
+  <Hero
+    badge="Full-Service Manufacturing"
+    headline='NSF-Certified <span class="text-gradient">Contract Manufacturing</span>'
+    subheadline="Capsules, tablets, powders, and stick packs — manufactured in a triple-NSF-certified facility with in-house HPLC and ICP-MS testing at every stage."
+    ctaPrimary={{ label: 'Get a Free Quote', href: '/contact' }}
+    ctaSecondary={{ label: 'Call (786) 370-5250', href: 'tel:+17863705250' }}
+  />
+
+  <!-- Dosage Forms -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="text-center mb-12 fade-up">
+        <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">Dosage Forms</span>
+        <h2 class="mt-3 mb-4">What We Manufacture</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">Every dosage form produced under pharmaceutical-grade protocols with full in-process quality control.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 fade-up">
+        {dosageForms.map(form => (
+          <div class="card text-center border border-slate-100">
+            <div class="text-4xl mb-4">{form.icon}</div>
+            <h3 class="text-lg font-heading font-bold text-navy mb-2">{form.name}</h3>
+            <p class="text-slate-600 text-sm">{form.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why CNL for Manufacturing -->
+  <section class="section-padding bg-slate-50">
+    <div class="container-narrow">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">Why CNL</span>
+          <h2 class="mt-3 mb-6">Manufacturing That Meets the Highest Standard</h2>
+          <p class="text-slate-600 mb-6">Most contract manufacturers hold basic FDA registration and claim GMP compliance. We hold three independent NSF certifications — each audited annually — plus operate our own analytical labs. Your product doesn't just get made; it gets verified, documented, and certified.</p>
+          <ul class="space-y-3">
+            {[
+              'Triple NSF-certified facility (455 Grade A, GMP, Sport)',
+              'In-house HPLC & ICP-MS — no third-party lab delays',
+              'Full documentation: batch records, COAs, stability data',
+              'Flexible MOQs for startups through enterprise scale',
+              '20+ years pharmaceutical-grade experience',
+            ].map(item => (
+              <li class="flex items-start gap-3 text-slate-700">
+                <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="fade-up bg-white rounded-2xl p-8 shadow-md border border-slate-100">
+          <h3 class="text-lg font-heading font-bold text-navy mb-4">Included With Every Project</h3>
+          <div class="space-y-4">
+            {[
+              { label: 'Raw Material Qualification', desc: 'Identity testing and COA verification for every incoming ingredient' },
+              { label: 'In-Process Testing', desc: 'Weight checks, dissolution, hardness, and uniformity during production' },
+              { label: 'Finished Product Testing', desc: 'Full analytical panel: identity, potency, purity, heavy metals, microbial' },
+              { label: 'Packaging & Labeling', desc: 'Bottles, pouches, stick packs with 21 CFR compliant labels' },
+              { label: 'Batch Documentation', desc: 'Complete batch records, COAs, and regulatory-ready documentation' },
+            ].map(item => (
+              <div class="border-b border-slate-100 pb-3 last:border-0 last:pb-0">
+                <h4 class="font-heading font-semibold text-navy text-sm">{item.label}</h4>
+                <p class="text-slate-500 text-xs mt-0.5">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Links -->
+  <section class="section-padding">
+    <div class="container-narrow text-center fade-up">
+      <h2 class="mb-4">Related Services</h2>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/services/nsf-certified-for-sport" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">NSF Certified for Sport →</a>
+        <a href="/services/formulation" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Formulation & R&D →</a>
+        <a href="/lab-testing" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Lab Testing →</a>
+        <a href="/certifications" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Certifications →</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} subtitle="Common questions about our contract manufacturing services." />
+  <CTASection />
+</BaseLayout>

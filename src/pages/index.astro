@@ -1,0 +1,295 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CTASection from '../components/CTASection.astro';
+import FAQ from '../components/FAQ.astro';
+
+const siteUrl = 'https://certifiednutralabs.com';
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${siteUrl}/#business`,
+  "name": "Certified Nutra Labs",
+  "description": "NSF-certified dietary supplement contract manufacturer in Hialeah, Florida. Triple NSF certifications including NSF Certified for Sport, in-house HPLC and ICP-MS labs.",
+  "url": siteUrl,
+  "telephone": "+1-786-370-5250",
+  "email": "sales@certifiednutralabs.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Hialeah",
+    "addressRegion": "FL",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 25.8576,
+    "longitude": -80.2781
+  },
+  "numberOfEmployees": { "@type": "QuantitativeValue", "value": 49 },
+  "foundingDate": "2004",
+  "priceRange": "$$",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "08:00",
+    "closes": "17:00"
+  },
+  "sameAs": []
+};
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${siteUrl}/#org`,
+  "name": "Certified Nutra Labs",
+  "url": siteUrl,
+  "logo": `${siteUrl}/favicon.svg`,
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-786-370-5250",
+    "contactType": "sales",
+    "email": "sales@certifiednutralabs.com",
+    "areaServed": ["US", "DE", "AT", "CH"],
+    "availableLanguage": ["English", "Spanish", "German"]
+  },
+  "knowsAbout": [
+    "Dietary Supplement Manufacturing",
+    "NSF Certified for Sport",
+    "Contract Manufacturing",
+    "Nutraceutical Formulation",
+    "GMP Compliance"
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What certifications does Certified Nutra Labs hold?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We hold three NSF certifications: NSF/ANSI 455 Grade A (highest-tier GMP), NSF GMP Registration (ANSI 173), and NSF Certified for Sport (banned substance testing). We are also an FDA Registered facility with HACCP trained personnel and ISO/IEC 17025 lab operations training." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is NSF Certified for Sport and why does it matter?",
+      "acceptedAnswer": { "@type": "Answer", "text": "NSF Certified for Sport is a third-party certification program that tests supplements for banned substances. It is required or recommended by the NCAA, NFL, MLB, NHL, NBA, PGA, LPGA, and many other professional and collegiate sports organizations. Products manufactured in our facility can carry the NSF Certified for Sport mark." }
+    },
+    {
+      "@type": "Question",
+      "name": "What dosage forms can you manufacture?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We manufacture capsules (two-piece hard shell), tablets (compressed and coated), powders (bulk and single-serve), and stick packs. Contact us to discuss your specific product requirements." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you have in-house testing labs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. We operate in-house HPLC (High-Performance Liquid Chromatography) for identity and potency testing, and ICP-MS (Inductively Coupled Plasma Mass Spectrometry) for heavy metals analysis. This eliminates third-party lab delays and ensures faster batch release." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are your minimum order quantities (MOQs)?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Our MOQs are flexible and depend on the dosage form and complexity of your formulation. We work with both startups launching their first product and established brands scaling production. Contact us for a custom quote." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is Certified Nutra Labs located?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We are located in Hialeah, Florida, in the Miami metropolitan area. Our FDA-registered, NSF-certified facility serves clients throughout the United States and internationally, with particular expertise helping European (DACH region) brands enter the US market." }
+    }
+  ]
+};
+
+const homeFaqs = [
+  {
+    question: "What certifications does Certified Nutra Labs hold?",
+    answer: "We hold three NSF certifications: <strong>NSF/ANSI 455 Grade A</strong> (highest-tier GMP), <strong>NSF GMP Registration (ANSI 173)</strong>, and <strong>NSF Certified for Sport</strong> (banned substance testing). We are also an FDA Registered facility with HACCP trained personnel and ISO/IEC 17025 lab operations training."
+  },
+  {
+    question: "What is NSF Certified for Sport and why does it matter?",
+    answer: "NSF Certified for Sport is a third-party certification program that tests supplements for banned substances. It is required or recommended by the <strong>NCAA, NFL, MLB, NHL, NBA, PGA, LPGA</strong>, and many other professional and collegiate sports organizations. Products manufactured in our facility can carry the NSF Certified for Sport mark."
+  },
+  {
+    question: "What dosage forms can you manufacture?",
+    answer: "We manufacture <strong>capsules</strong> (two-piece hard shell), <strong>tablets</strong> (compressed and coated), <strong>powders</strong> (bulk and single-serve), and <strong>stick packs</strong>. Contact us to discuss your specific product requirements."
+  },
+  {
+    question: "Do you have in-house testing labs?",
+    answer: "Yes. We operate in-house <strong>HPLC</strong> (High-Performance Liquid Chromatography) for identity and potency testing, and <strong>ICP-MS</strong> (Inductively Coupled Plasma Mass Spectrometry) for heavy metals analysis. This eliminates third-party lab delays and ensures faster batch release."
+  },
+  {
+    question: "What are your minimum order quantities (MOQs)?",
+    answer: "Our MOQs are flexible and depend on the dosage form and complexity of your formulation. We work with both <strong>startups</strong> launching their first product and <strong>established brands</strong> scaling production. <a href='/contact' class='text-gold hover:underline'>Contact us</a> for a custom quote."
+  },
+  {
+    question: "Where is Certified Nutra Labs located?",
+    answer: "We are located in <strong>Hialeah, Florida</strong>, in the Miami metropolitan area. Our FDA-registered, NSF-certified facility serves clients throughout the United States and internationally, with particular expertise helping European (DACH region) brands enter the US market."
+  }
+];
+
+const services = [
+  {
+    title: 'Contract Manufacturing',
+    desc: 'Capsules, tablets, powders, and stick packs produced in our triple-NSF-certified facility with in-house QC at every stage.',
+    href: '/services/contract-manufacturing',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>',
+  },
+  {
+    title: 'NSF Certified for Sport',
+    desc: 'Manufacture products eligible for the NSF Certified for Sport mark — trusted by NCAA, NFL, MLB, and elite athletes worldwide.',
+    href: '/services/nsf-certified-for-sport',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>',
+  },
+  {
+    title: 'Private Label',
+    desc: 'Launch your own supplement brand with our ready-to-market formulations, custom packaging, and full regulatory support.',
+    href: '/services/private-label',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>',
+  },
+  {
+    title: 'Formulation & R&D',
+    desc: 'Expert formulation development backed by 1,000+ products created. From concept to stable, manufacturable formulas.',
+    href: '/services/formulation',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>',
+  },
+  {
+    title: 'Lab Testing',
+    desc: 'In-house HPLC and ICP-MS analytical labs for identity, potency, and heavy metals testing. No third-party delays.',
+    href: '/lab-testing',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>',
+  },
+  {
+    title: 'Regulatory Support',
+    desc: 'Navigate FDA compliance, labeling requirements, and international regulations with our experienced quality team.',
+    href: '/certifications',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
+  },
+];
+---
+
+<BaseLayout
+  title="NSF Certified Supplement Manufacturer | Certified Nutra Labs - Hialeah, FL"
+  description="Triple NSF-certified dietary supplement contract manufacturer in Florida. NSF Certified for Sport, in-house HPLC & ICP-MS labs, 20+ years experience. Get a free quote."
+  schema={[localBusinessSchema, orgSchema, faqSchema]}
+>
+  <!-- Hero -->
+  <Hero
+    badge="Triple NSF Certified · FDA Registered"
+    headline='Florida&rsquo;s Premier <span class="text-gradient">NSF-Certified</span> Supplement Manufacturer'
+    subheadline="Manufacture dietary supplements with the confidence of triple NSF certifications, in-house analytical labs, and 20+ years of pharmaceutical-grade expertise. From concept to shelf — certified at every step."
+    ctaPrimary={{ label: 'Get a Free Quote', href: '/contact' }}
+    ctaSecondary={{ label: 'View Certifications', href: '/certifications' }}
+  />
+
+  <!-- Trust Bar -->
+  <TrustBar />
+
+  <!-- Trusted By -->
+  <section class="section-padding pb-8">
+    <div class="container-narrow text-center">
+      <p class="text-sm text-slate-500 font-medium uppercase tracking-wider mb-3">Trusted By</p>
+      <p class="text-slate-600 text-lg">Sports nutrition brands, healthcare professionals, Amazon sellers, and NCAA athletic programs rely on our NSF-certified manufacturing.</p>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="section-padding pt-8" id="services">
+    <div class="container-narrow">
+      <div class="text-center mb-12 fade-up">
+        <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">Our Services</span>
+        <h2 class="mt-3 mb-4">Full-Service Supplement Manufacturing</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">Everything you need to take a dietary supplement from idea to finished product — all under one certified roof.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-up">
+        {services.map(service => (
+          <a href={service.href} class="card group hover:border-gold/30 border border-transparent">
+            <div class="w-12 h-12 bg-navy/5 rounded-xl flex items-center justify-center mb-4 group-hover:bg-gold/10 transition-colors">
+              <svg class="w-6 h-6 text-navy group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={service.icon} />
+            </div>
+            <h3 class="text-lg font-heading font-bold text-navy mb-2 group-hover:text-gold transition-colors">{service.title}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">{service.desc}</p>
+            <span class="inline-flex items-center text-sm text-gold font-semibold mt-4 group-hover:gap-2 transition-all">
+              Learn more
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <ComparisonTable />
+
+  <!-- Process Steps -->
+  <ProcessSteps />
+
+  <!-- Certifications Highlight -->
+  <section class="section-padding bg-slate-50">
+    <div class="container-narrow">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <img src="/facility-manufacturing.jpg" alt="GMP-certified manufacturing floor at Certified Nutra Labs" class="w-full rounded-2xl shadow-lg mb-6" width="1380" height="520" loading="lazy" />
+          <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">Our Certifications</span>
+          <h2 class="mt-3 mb-6">Three NSF Certifications.<br/>One Facility. Zero Compromises.</h2>
+          <p class="text-slate-600 mb-6">Very few supplement manufacturers in the United States hold all three NSF certifications simultaneously. This level of compliance means your product meets the highest standards recognized by professional sports, regulatory bodies, and discerning consumers.</p>
+          <a href="/certifications" class="btn-navy">View All Certifications →</a>
+        </div>
+        <div class="fade-up space-y-4">
+          {[
+            { cert: 'NSF/ANSI 455 Grade A', desc: 'The highest tier of dietary supplement GMP certification. Goes far beyond FDA 21 CFR Part 111 requirements.', color: 'gold' },
+            { cert: 'NSF GMP Registration (ANSI 173)', desc: 'Comprehensive Good Manufacturing Practice certification for dietary supplement facilities.', color: 'blue-light' },
+            { cert: 'NSF Certified for Sport', desc: 'Products tested for 280+ banned substances. Required by NCAA, trusted by NFL, MLB, NHL, NBA.', color: 'green-600' },
+          ].map(item => (
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex gap-4">
+              <div class={`flex-shrink-0 w-10 h-10 bg-${item.color}/10 rounded-lg flex items-center justify-center`}>
+                <svg class={`w-5 h-5 text-${item.color}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-heading font-bold text-navy text-sm mb-1">{item.cert}</h4>
+                <p class="text-slate-600 text-sm">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="text-center mb-12 fade-up">
+        <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">Industries We Serve</span>
+        <h2 class="mt-3 mb-4">Built for Brands That Demand More</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 fade-up">
+        <a href="/industries/sports-nutrition" class="gradient-navy rounded-2xl p-8 text-white group hover:shadow-2xl transition-shadow">
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl text-white mb-2">Sports Nutrition Brands</h3>
+          <p class="text-slate-300 text-sm mb-4">NSF Certified for Sport manufacturing for NCAA, pro athletes, and elite performance brands.</p>
+          <span class="text-gold text-sm font-semibold group-hover:underline">Learn more →</span>
+        </a>
+        <a href="/industries/amazon-sellers" class="gradient-navy rounded-2xl p-8 text-white group hover:shadow-2xl transition-shadow">
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </div>
+          <h3 class="text-xl text-white mb-2">Amazon & DTC Sellers</h3>
+          <p class="text-slate-300 text-sm mb-4">Flexible MOQs, FBA-ready packaging, and the certifications that drive conversions on Amazon.</p>
+          <span class="text-gold text-sm font-semibold group-hover:underline">Learn more →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FAQ faqs={homeFaqs} subtitle="Get answers about our certifications, capabilities, and process." />
+
+  <!-- CTA -->
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+import FAQ from '../../components/FAQ.astro';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Why do sports nutrition brands need NSF Certified for Sport?", "acceptedAnswer": { "@type": "Answer", "text": "Professional and collegiate athletes are required or advised by their organizations to use only NSF Certified for Sport products. Brands without this certification are excluded from the professional sports market, NCAA athletic departments, and the growing segment of informed athletes who demand third-party verified supplements." }},
+    { "@type": "Question", "name": "Can you manufacture for NCAA athletic programs?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The NCAA recommends that student-athletes use only NSF Certified for Sport supplements. Our facility manufactures products that qualify for this certification, making them suitable for use by NCAA programs and their athletes." }},
+    { "@type": "Question", "name": "What sports nutrition products do you manufacture?", "acceptedAnswer": { "@type": "Answer", "text": "We manufacture a full range of sports nutrition products including protein powders, amino acid formulas, pre-workouts, electrolyte blends, creatine products, multivitamins for athletes, and recovery formulas — all eligible for NSF Certified for Sport certification." }},
+  ]
+};
+
+const faqs = [
+  { question: "Why do sports nutrition brands need NSF Certified for Sport?", answer: "Professional and collegiate athletes are required or advised by their organizations to use only <strong>NSF Certified for Sport products</strong>. Brands without this certification are effectively excluded from the pro sports market, NCAA athletic departments, and the growing segment of athletes who demand third-party verified supplements." },
+  { question: "Can you manufacture for NCAA athletic programs?", answer: "Yes. The NCAA recommends that student-athletes use only NSF Certified for Sport supplements. Our facility manufactures products that <strong>qualify for this certification</strong>, making them suitable for use by NCAA programs." },
+  { question: "What sports nutrition products do you manufacture?", answer: "We manufacture a full range: <strong>protein powders, amino acid formulas, pre-workouts, electrolyte blends, creatine products, multivitamins for athletes, and recovery formulas</strong> — all eligible for NSF Certified for Sport certification." },
+  { question: "How does CNL compare to other NSF Sport manufacturers?", answer: "We are one of the few US facilities holding <strong>triple NSF certifications</strong> (455 Grade A + GMP + Sport) with in-house HPLC and ICP-MS labs. This combination of certifications and analytical capability is rare in the industry. <a href='/contact' class='text-gold hover:underline'>Contact us</a> for a comparison." },
+];
+---
+
+<BaseLayout
+  title="Sports Nutrition Supplement Manufacturer | NSF Certified for Sport - Certified Nutra Labs"
+  description="Manufacture NSF Certified for Sport supplements for athletes, NCAA programs, and pro teams. Protein, pre-workout, electrolytes, amino acids. Triple NSF certified."
+  schema={[faqSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Industries', url: '/industries/sports-nutrition' },
+    { name: 'Sports Nutrition', url: '/industries/sports-nutrition' },
+  ]}
+>
+  <Hero
+    badge="For Elite Athletes & Sports Brands"
+    headline='<span class="text-gradient">Sports Nutrition</span> Manufacturing'
+    subheadline="Manufacture supplements trusted by professional athletes, NCAA programs, and elite sports organizations. NSF Certified for Sport with 270+ products certified — from protein powders to electrolyte formulas."
+    ctaPrimary={{ label: 'Get a Sport Nutrition Quote', href: '/contact' }}
+    ctaSecondary={{ label: 'Call (786) 370-5250', href: 'tel:+17863705250' }}
+  />
+
+  <!-- Why Sport Brands Choose CNL -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">Competitive Advantage</span>
+          <h2 class="mt-3 mb-6">Why Sports Brands Choose CNL</h2>
+          <p class="text-slate-600 mb-4">The sports nutrition market is growing, but so is athlete awareness. Today's athletes — from D1 college programs to professional leagues — know to look for the NSF Certified for Sport mark before using any supplement.</p>
+          <p class="text-slate-600 mb-6">Manufacturing with CNL means your products can carry that mark. Combined with our NSF/ANSI 455 Grade A GMP certification and in-house analytical labs, you get a level of manufacturing credibility that most competitors simply cannot match.</p>
+          <div class="space-y-3">
+            {[
+              'NSF Certified for Sport facility — 270+ products certified',
+              'In-house HPLC and ICP-MS for banned substance screening',
+              'NSF/ANSI 455 Grade A — highest-tier GMP',
+              'Custom sport nutrition formulation (1,000+ formulas developed)',
+              'Products accepted by NCAA, NFL, MLB, NHL, NBA, PGA',
+            ].map(item => (
+              <div class="flex items-start gap-3 text-slate-700">
+                <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span class="text-sm">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="fade-up">
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+            <h3 class="font-heading font-bold text-navy mb-6">Sport Nutrition Products We Manufacture</h3>
+            <div class="space-y-3">
+              {[
+                'Protein powders (whey, plant-based, blends)',
+                'Pre-workout formulas',
+                'Amino acid complexes (BCAAs, EAAs)',
+                'Creatine monohydrate & blends',
+                'Electrolyte & hydration powders',
+                'Multivitamins for athletes',
+                'Recovery & joint support formulas',
+                'Magnesium & mineral complexes',
+                'Probiotic formulas for athletes',
+                'Stick pack single-serve sport supplements',
+              ].map(product => (
+                <div class="flex items-center gap-2 bg-white rounded-lg px-4 py-2.5 border border-slate-100">
+                  <span class="w-2 h-2 bg-gold rounded-full flex-shrink-0"></span>
+                  <span class="text-sm text-slate-700">{product}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="section-padding bg-slate-50">
+    <div class="container-narrow text-center fade-up">
+      <h2 class="mb-4">Related Pages</h2>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/services/nsf-certified-for-sport" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">NSF Certified for Sport →</a>
+        <a href="/services/formulation" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Custom Formulation →</a>
+        <a href="/certifications" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Certifications →</a>
+        <a href="/lab-testing" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Lab Testing →</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} subtitle="Questions about sports nutrition manufacturing." />
+  <CTASection headline="Ready to Manufacture for Athletes?" subheadline="Get a free consultation on NSF Certified for Sport manufacturing for your sports nutrition brand." />
+</BaseLayout>

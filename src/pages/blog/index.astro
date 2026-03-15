@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+---
+
+<BaseLayout
+  title="Blog | Supplement Manufacturing Insights - Certified Nutra Labs"
+  description="Expert insights on dietary supplement manufacturing, NSF certifications, FDA compliance, formulation, and quality control from Certified Nutra Labs."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog' },
+  ]}
+>
+  <!-- Hero -->
+  <section class="gradient-navy relative overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 py-16 md:py-24 text-center">
+      <h1 class="text-white mb-4">Blog</h1>
+      <p class="text-lg text-slate-300 max-w-2xl mx-auto">Expert insights on supplement manufacturing, NSF certifications, FDA compliance, and quality control.</p>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
+  </section>
+
+  <!-- Coming Soon -->
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <div class="max-w-lg mx-auto">
+        <div class="w-20 h-20 mx-auto bg-navy/5 rounded-2xl flex items-center justify-center mb-6">
+          <svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <h2 class="mb-4">Coming Soon</h2>
+        <p class="text-slate-600 mb-8">We're preparing expert content on supplement manufacturing, NSF certifications, FDA compliance, and quality control best practices. Check back soon for our first articles.</p>
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+          <span class="bg-slate-100 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-full">NSF Certifications</span>
+          <span class="bg-slate-100 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-full">FDA Compliance</span>
+          <span class="bg-slate-100 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-full">Quality Control</span>
+          <span class="bg-slate-100 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-full">Formulation</span>
+          <span class="bg-slate-100 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-full">Sports Nutrition</span>
+          <span class="bg-slate-100 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-full">Amazon Selling</span>
+        </div>
+        <p class="text-sm text-slate-500">In the meantime, explore our services and certifications:</p>
+        <div class="flex flex-wrap justify-center gap-3 mt-4">
+          <a href="/services/contract-manufacturing" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Services →</a>
+          <a href="/certifications" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Certifications →</a>
+          <a href="/about" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">About Us →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

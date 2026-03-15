@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTASection from '../components/CTASection.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is NSF/ANSI 455 Grade A?", "acceptedAnswer": { "@type": "Answer", "text": "NSF/ANSI 455 is the most rigorous Good Manufacturing Practice standard for dietary supplements in the United States. Grade A is the highest tier, requiring compliance with comprehensive quality systems that exceed FDA 21 CFR Part 111 requirements. Very few manufacturers achieve this level." }},
+    { "@type": "Question", "name": "How is NSF different from FDA GMP?", "acceptedAnswer": { "@type": "Answer", "text": "FDA 21 CFR Part 111 sets the baseline GMP requirements for dietary supplement manufacturers. NSF certifications (ANSI 173, ANSI 455) go significantly beyond these requirements with third-party auditing, more stringent testing protocols, and continuous monitoring. NSF Certified for Sport adds banned substance testing." }},
+    { "@type": "Question", "name": "Are your certifications current and independently audited?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All three NSF certifications are maintained through annual independent audits conducted by NSF International. Our FDA registration is current, and our facility undergoes regular inspections. We can provide current certification documentation upon request." }},
+  ]
+};
+
+const faqs = [
+  { question: "What is NSF/ANSI 455 Grade A?", answer: "NSF/ANSI 455 is the most rigorous Good Manufacturing Practice standard for dietary supplements in the United States. <strong>Grade A is the highest tier</strong>, requiring compliance with comprehensive quality systems that go far beyond FDA 21 CFR Part 111 requirements. Very few manufacturers achieve this level." },
+  { question: "How is NSF different from FDA GMP?", answer: "FDA 21 CFR Part 111 sets the <strong>baseline</strong> GMP requirements. NSF certifications (ANSI 173, ANSI 455) go significantly beyond with <strong>third-party auditing</strong>, more stringent testing protocols, and continuous monitoring. NSF Certified for Sport adds banned substance testing on top." },
+  { question: "Are your certifications current and independently audited?", answer: "Yes. All three NSF certifications are maintained through <strong>annual independent audits</strong> conducted by NSF International. Our FDA registration is current, and our facility undergoes regular inspections. We can provide current certification documentation upon request." },
+  { question: "Why do certifications matter when choosing a manufacturer?", answer: "Certifications are the only <strong>third-party verified</strong> proof that a manufacturer follows proper quality procedures. FDA registration alone only means the facility is on the FDA's radar — it doesn't verify GMP compliance. NSF certifications prove it. <a href='/contact' class='text-gold hover:underline'>Contact us</a> to discuss your certification needs." },
+];
+
+const certs = [
+  {
+    name: 'NSF/ANSI 455 Grade A',
+    tagline: 'Highest-Tier Dietary Supplement GMP',
+    desc: 'NSF/ANSI 455 is the most comprehensive and demanding GMP standard available for dietary supplement manufacturers. Grade A represents the top tier of compliance, covering quality systems, personnel, facilities, equipment, production controls, laboratory operations, and documentation at a level far exceeding basic FDA requirements.',
+    highlights: ['Exceeds FDA 21 CFR Part 111', 'Annual third-party NSF audits', 'Comprehensive quality systems', 'Highest tier available (Grade A)'],
+  },
+  {
+    name: 'NSF GMP Registration (ANSI 173)',
+    tagline: 'Third-Party Verified Good Manufacturing Practices',
+    desc: 'NSF GMP Registration under ANSI/NSF 173 certifies that our facility meets rigorous Good Manufacturing Practice requirements through independent auditing. This goes beyond self-declared GMP compliance by involving third-party verification of processes, documentation, and quality controls.',
+    highlights: ['Independent third-party verification', 'Covers all manufacturing processes', 'Documented quality controls', 'Annual re-certification audits'],
+  },
+  {
+    name: 'NSF Certified for Sport',
+    tagline: 'Banned Substance Testing for Athletes',
+    desc: 'NSF Certified for Sport tests every certified product for more than 280 substances banned by major athletic organizations including the NCAA, NFL, MLB, NHL, and NBA. It covers raw material testing, facility and process auditing, and ongoing finished product lot testing.',
+    highlights: ['280+ banned substances tested', 'Required by NCAA and pro sports', 'Facility and product auditing', '270+ products certified at CNL'],
+  },
+];
+
+const additional = [
+  { name: 'FDA Registered Facility', desc: 'Current FDA facility registration under 21 CFR Part 111 for dietary supplement manufacturing.' },
+  { name: 'HACCP Trained Personnel', desc: 'Staff trained in Hazard Analysis and Critical Control Points for food safety management.' },
+  { name: 'ISO/IEC 17025 Lab Operations', desc: 'Laboratory operations training aligned with ISO/IEC 17025 standards for testing and calibration.' },
+];
+---
+
+<BaseLayout
+  title="Certifications | NSF 455 Grade A, NSF GMP, NSF Sport - Certified Nutra Labs"
+  description="Triple NSF-certified supplement manufacturer: NSF/ANSI 455 Grade A, NSF GMP (ANSI 173), NSF Certified for Sport. FDA Registered, HACCP trained. View our certifications."
+  schema={[faqSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Certifications', url: '/certifications' },
+  ]}
+>
+  <Hero
+    badge="Triple NSF Certified"
+    headline='Industry-Leading <span class="text-gradient">Certifications</span>'
+    subheadline="Three independent NSF certifications, FDA registration, and HACCP-trained personnel. Very few supplement manufacturers in the US hold all three NSF certifications simultaneously."
+    ctaPrimary={{ label: 'Get a Quote', href: '/contact' }}
+    ctaSecondary={{ label: 'View Services', href: '/services/contract-manufacturing' }}
+  />
+
+  <!-- Three NSF Certs -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="text-center mb-12 fade-up">
+        <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">NSF Certifications</span>
+        <h2 class="mt-3 mb-4">Three Certifications. One Facility.</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">Each certification is independently audited annually by NSF International — the global leader in public health and safety testing.</p>
+      </div>
+      <div class="space-y-6 fade-up">
+        {certs.map((cert, i) => (
+          <div class="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+            <div class="grid lg:grid-cols-3 gap-0">
+              <div class="gradient-navy p-8 flex flex-col justify-center">
+                <div class="text-gold font-heading font-extrabold text-xs uppercase tracking-wider mb-2">Certification {i + 1} of 3</div>
+                <h3 class="text-xl text-white font-heading font-bold mb-1">{cert.name}</h3>
+                <p class="text-slate-300 text-sm">{cert.tagline}</p>
+              </div>
+              <div class="lg:col-span-2 p-8">
+                <p class="text-slate-600 mb-4">{cert.desc}</p>
+                <div class="grid grid-cols-2 gap-2">
+                  {cert.highlights.map(h => (
+                    <div class="flex items-center gap-2 text-sm text-slate-700">
+                      <svg class="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                      {h}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional -->
+  <section class="section-padding bg-slate-50">
+    <div class="container-narrow">
+      <div class="text-center mb-12 fade-up">
+        <h2 class="mb-4">Additional Qualifications</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 fade-up">
+        {additional.map(item => (
+          <div class="card border border-slate-100 text-center">
+            <div class="w-12 h-12 mx-auto bg-navy/5 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-base font-heading font-bold text-navy mb-2">{item.name}</h3>
+            <p class="text-slate-600 text-sm">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="section-padding">
+    <div class="container-narrow text-center fade-up">
+      <h2 class="mb-4">Learn More</h2>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/services/nsf-certified-for-sport" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">NSF Certified for Sport →</a>
+        <a href="/lab-testing" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Lab Testing →</a>
+        <a href="/about" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">About CNL →</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} subtitle="Questions about our certifications and compliance standards." />
+  <CTASection />
+</BaseLayout>

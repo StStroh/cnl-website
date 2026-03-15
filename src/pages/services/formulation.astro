@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+import FAQ from '../../components/FAQ.astro';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How many formulations has CNL developed?", "acceptedAnswer": { "@type": "Answer", "text": "Our team has developed over 1,000 dietary supplement formulations across capsules, tablets, powders, and stick packs spanning sports nutrition, vitamins, minerals, herbals, and specialty health categories." }},
+    { "@type": "Question", "name": "Can you reformulate my existing product?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We regularly reformulate existing products to improve stability, optimize dosing, reduce costs, or meet NSF Certified for Sport requirements. We can also reverse-engineer competitor products within legal and ethical boundaries." }},
+    { "@type": "Question", "name": "Do you help with regulatory compliance for new formulas?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. Our formulation process includes ingredient compliance review against FDA DSHEA requirements, label claim substantiation guidance, and Supplement Facts panel preparation per 21 CFR Part 101." }},
+  ]
+};
+
+const faqs = [
+  { question: "How many formulations has CNL developed?", answer: "Our team has developed over <strong>1,000 dietary supplement formulations</strong> across capsules, tablets, powders, and stick packs — spanning sports nutrition, vitamins, minerals, herbals, and specialty health categories." },
+  { question: "Can you reformulate my existing product?", answer: "Yes. We regularly reformulate existing products to improve stability, optimize dosing, reduce costs, or meet <strong>NSF Certified for Sport</strong> requirements. We can also analyze competitor products within legal and ethical boundaries." },
+  { question: "Do you help with regulatory compliance for new formulas?", answer: "Absolutely. Our formulation process includes ingredient compliance review against <strong>FDA DSHEA requirements</strong>, label claim substantiation guidance, and Supplement Facts panel preparation per 21 CFR Part 101." },
+  { question: "How long does custom formulation take?", answer: "Simple formulations can be developed in <strong>2–4 weeks</strong>. Complex multi-ingredient formulas with stability testing typically take <strong>4–8 weeks</strong>. We'll give you a clear timeline during your initial consultation." },
+];
+---
+
+<BaseLayout
+  title="Custom Supplement Formulation & R&D | 1,000+ Formulas - Certified Nutra Labs"
+  description="Expert dietary supplement formulation with 1,000+ products developed. Custom R&D, stability testing, regulatory compliance. NSF-certified facility in Florida."
+  schema={[faqSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/contract-manufacturing' },
+    { name: 'Formulation & R&D', url: '/services/formulation' },
+  ]}
+>
+  <Hero
+    badge="1,000+ Formulations Developed"
+    headline='Custom <span class="text-gradient">Formulation & R&D</span>'
+    subheadline="From concept to stable, manufacturable formula. Backed by 20+ years of pharmaceutical-grade expertise and 1,000+ successful formulations across every major supplement category."
+    ctaPrimary={{ label: 'Start Your Formula', href: '/contact' }}
+    ctaSecondary={{ label: 'Call (786) 370-5250', href: 'tel:+17863705250' }}
+  />
+
+  <!-- Capabilities -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="text-center mb-12 fade-up">
+        <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">R&D Capabilities</span>
+        <h2 class="mt-3 mb-4">Science-Driven Formulation</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">Our formulation team combines decades of pharmaceutical experience with deep supplement industry knowledge to create products that are effective, stable, and fully compliant.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 fade-up">
+        {[
+          { title: 'New Product Development', desc: 'Ground-up formulation from your concept. Ingredient selection, dosage optimization, excipient compatibility, and organoleptic profiling.', items: ['Ingredient sourcing & qualification', 'Dosage form selection', 'Flavor development (powders)', 'Prototype production'] },
+          { title: 'Reformulation & Optimization', desc: 'Improve your existing product for better stability, cost efficiency, or compliance with NSF Certified for Sport requirements.', items: ['Cost reduction analysis', 'NSF Sport compliance conversion', 'Stability improvement', 'Bioavailability optimization'] },
+          { title: 'Stability Testing', desc: 'Accelerated and real-time stability studies to establish shelf life and validate your formula under real-world conditions.', items: ['Accelerated stability protocols', 'Real-time stability monitoring', 'Shelf life determination', 'Storage condition recommendations'] },
+          { title: 'Regulatory Compliance', desc: 'Every formula reviewed for FDA DSHEA compliance, label claim substantiation, and Supplement Facts panel accuracy.', items: ['DSHEA ingredient compliance', 'Label claim review', 'Supplement Facts panel', 'Allergen assessment'] },
+        ].map(item => (
+          <div class="card border border-slate-100">
+            <h3 class="text-lg font-heading font-bold text-navy mb-2">{item.title}</h3>
+            <p class="text-slate-600 text-sm mb-4">{item.desc}</p>
+            <ul class="space-y-1.5">
+              {item.items.map(li => (
+                <li class="flex items-center gap-2 text-sm text-slate-700">
+                  <svg class="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  {li}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section-padding bg-slate-50">
+    <div class="container-narrow">
+      <div class="text-center mb-12 fade-up">
+        <h2 class="mb-4">Categories We Formulate</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-up">
+        {[
+          'Sports Nutrition', 'Protein & Amino Acids', 'Multivitamins', 'Minerals & Electrolytes',
+          'Herbal & Botanical', 'Probiotics', 'Joint & Bone Health', 'Immune Support',
+          'Cognitive & Nootropic', 'Weight Management', 'Hair, Skin & Nails', 'Sleep & Relaxation',
+        ].map(cat => (
+          <div class="bg-white rounded-lg px-4 py-3 text-sm font-medium text-navy border border-slate-200 text-center">
+            {cat}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="section-padding">
+    <div class="container-narrow text-center fade-up">
+      <h2 class="mb-4">Related Services</h2>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/services/contract-manufacturing" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Contract Manufacturing →</a>
+        <a href="/lab-testing" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Lab Testing →</a>
+        <a href="/services/private-label" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Private Label →</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} subtitle="Common questions about custom supplement formulation." />
+  <CTASection headline="Have a Product Concept?" subheadline="Our R&D team will evaluate your idea and provide a detailed formulation proposal — free of charge." />
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+interface Props {
+  headline: string;
+  subheadline: string;
+  ctaPrimary?: { label: string; href: string };
+  ctaSecondary?: { label: string; href: string };
+  badge?: string;
+}
+
+const { headline, subheadline, ctaPrimary, ctaSecondary, badge } = Astro.props;
+---
+
+<section class="relative gradient-navy overflow-hidden">
+  <!-- Decorative elements -->
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue/5 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 py-20 md:py-28 lg:py-36">
+    <div class="max-w-3xl">
+      {badge && (
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-6">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          <span class="text-gold text-sm font-medium">{badge}</span>
+        </div>
+      )}
+
+      <h1 class="text-white mb-6" set:html={headline} />
+
+      <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl leading-relaxed">
+        {subheadline}
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        {ctaPrimary && (
+          <a href={ctaPrimary.href} class="btn-gold">
+            {ctaPrimary.label}
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        )}
+        {ctaSecondary && (
+          <a href={ctaSecondary.href} class="btn-outline">
+            {ctaSecondary.label}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom gradient fade -->
+  <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
+</section>

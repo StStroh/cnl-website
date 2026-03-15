@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+import FAQ from '../../components/FAQ.astro';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What does NSF Certified for Sport mean?", "acceptedAnswer": { "@type": "Answer", "text": "NSF Certified for Sport is a third-party certification that tests dietary supplements for more than 280 substances banned by major athletic organizations. It verifies that what's on the label is in the product, and that no harmful contaminants or banned substances are present." }},
+    { "@type": "Question", "name": "Which sports organizations require or recommend NSF Certified for Sport?", "acceptedAnswer": { "@type": "Answer", "text": "NSF Certified for Sport is required or recommended by the NCAA, NFL, NFLPA, MLB, MLBPA, NHL, NHLPA, NBA, NBPA, PGA Tour, LPGA, USADA, CCES, and many other professional and collegiate athletic organizations worldwide." }},
+    { "@type": "Question", "name": "How many NSF Certified for Sport products has CNL manufactured?", "acceptedAnswer": { "@type": "Answer", "text": "Certified Nutra Labs has manufactured over 270 NSF Certified for Sport products for brands serving professional athletes, NCAA programs, and elite sports organizations." }},
+    { "@type": "Question", "name": "Can my existing product become NSF Certified for Sport?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. If your product is currently manufactured elsewhere, we can reformulate or transfer it to our NSF Certified for Sport facility. We handle the entire certification process including testing, documentation, and ongoing compliance requirements." }},
+  ]
+};
+
+const faqs = [
+  { question: "What does NSF Certified for Sport mean?", answer: "NSF Certified for Sport is a third-party certification that tests dietary supplements for more than <strong>280 substances</strong> banned by major athletic organizations. It verifies that what's on the label is in the product, and that no harmful contaminants or banned substances are present." },
+  { question: "Which sports organizations require or recommend NSF Certified for Sport?", answer: "NSF Certified for Sport is required or recommended by the <strong>NCAA, NFL, NFLPA, MLB, MLBPA, NHL, NHLPA, NBA, NBPA, PGA Tour, LPGA, USADA, CCES</strong>, and many other professional and collegiate athletic organizations worldwide." },
+  { question: "How many NSF Certified for Sport products has CNL manufactured?", answer: "Certified Nutra Labs has manufactured over <strong>270 NSF Certified for Sport products</strong> for brands serving professional athletes, NCAA programs, and elite sports organizations." },
+  { question: "Can my existing product become NSF Certified for Sport?", answer: "Yes. If your product is currently manufactured elsewhere, we can reformulate or transfer it to our NSF Certified for Sport facility. We handle the entire certification process including testing, documentation, and ongoing compliance. <a href='/contact' class='text-gold hover:underline'>Contact us</a> to discuss your product." },
+];
+
+const orgs = [
+  'NCAA', 'NFL / NFLPA', 'MLB / MLBPA', 'NHL / NHLPA', 'NBA / NBPA', 'PGA Tour', 'LPGA', 'USADA', 'CCES', 'WADA Compliant'
+];
+---
+
+<BaseLayout
+  title="NSF Certified for Sport Manufacturer | Banned Substance Testing - Certified Nutra Labs"
+  description="Manufacture NSF Certified for Sport supplements. 270+ products certified, trusted by NCAA, NFL, MLB. Banned substance testing for 280+ substances. Get a quote."
+  schema={[faqSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/contract-manufacturing' },
+    { name: 'NSF Certified for Sport', url: '/services/nsf-certified-for-sport' },
+  ]}
+>
+  <Hero
+    badge="270+ Products Certified"
+    headline='<span class="text-gradient">NSF Certified for Sport</span> Supplement Manufacturing'
+    subheadline="Manufacture products trusted by NCAA, NFL, MLB, NHL, and NBA athletes. Over 270 NSF Certified for Sport products and counting — produced in our triple-NSF-certified Florida facility."
+    ctaPrimary={{ label: 'Get a Sport Certification Quote', href: '/contact' }}
+    ctaSecondary={{ label: 'Call (786) 370-5250', href: 'tel:+17863705250' }}
+  />
+
+  <!-- What is NSF Sport -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">The Gold Standard</span>
+          <h2 class="mt-3 mb-6">What Is NSF Certified for Sport?</h2>
+          <p class="text-slate-600 mb-4">NSF Certified for Sport is the most widely recognized third-party certification for dietary supplements in professional and collegiate athletics. Every certified product is tested for more than 280 substances banned by major sports organizations.</p>
+          <p class="text-slate-600 mb-6">The certification covers the entire supply chain: raw material verification, manufacturing process auditing, finished product testing, and ongoing monitoring. It's not a one-time test — it's a continuous commitment to product integrity.</p>
+          <div class="bg-gold/10 border border-gold/20 rounded-xl p-5">
+            <p class="text-sm text-navy font-medium"><strong>Why it matters for your brand:</strong> The NSF Certified for Sport mark is the single most effective trust signal in sports nutrition. It opens doors to NCAA athletic departments, professional teams, and athletes who will only use certified products.</p>
+          </div>
+        </div>
+        <div class="fade-up">
+          <div class="bg-navy rounded-2xl p-8 text-white">
+            <h3 class="text-white text-lg font-heading font-bold mb-6">Organizations That Require or Recommend NSF Certified for Sport</h3>
+            <div class="grid grid-cols-2 gap-3">
+              {orgs.map(org => (
+                <div class="flex items-center gap-2 bg-white/10 rounded-lg px-3 py-2">
+                  <svg class="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  <span class="text-sm font-medium">{org}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Sport Certification Process -->
+  <section class="section-padding bg-slate-50">
+    <div class="container-narrow">
+      <div class="text-center mb-12 fade-up">
+        <span class="text-gold font-heading font-bold text-sm uppercase tracking-wider">Our Process</span>
+        <h2 class="mt-3 mb-4">How We Get Your Product Certified</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 fade-up">
+        {[
+          { step: '01', title: 'Formula Review', desc: 'We review every ingredient against WADA prohibited lists and NSF Sport requirements.' },
+          { step: '02', title: 'Certified Production', desc: 'Manufacturing under NSF Certified for Sport facility protocols with documented chain of custody.' },
+          { step: '03', title: 'Lab Testing', desc: 'In-house HPLC/ICP-MS testing plus independent NSF batch testing for 280+ banned substances.' },
+          { step: '04', title: 'Certification & Listing', desc: 'Your product earns the NSF Certified for Sport mark and is listed on nsfsport.com.' },
+        ].map(item => (
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+            <div class="text-gold font-heading font-extrabold text-xs mb-3">{item.step}</div>
+            <h3 class="text-base font-heading font-bold text-navy mb-2">{item.title}</h3>
+            <p class="text-slate-600 text-sm">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section-padding gradient-navy text-white">
+    <div class="container-narrow">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        {[
+          { value: '270+', label: 'Products Certified' },
+          { value: '280+', label: 'Substances Tested' },
+          { value: '3', label: 'NSF Certifications' },
+          { value: '20+', label: 'Years Experience' },
+        ].map(stat => (
+          <div>
+            <div class="text-4xl font-heading font-extrabold text-gold mb-1">{stat.value}</div>
+            <div class="text-sm text-slate-300">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Links -->
+  <section class="section-padding">
+    <div class="container-narrow text-center fade-up">
+      <h2 class="mb-4">Related Pages</h2>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/industries/sports-nutrition" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Sports Nutrition Industry →</a>
+        <a href="/services/contract-manufacturing" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Contract Manufacturing →</a>
+        <a href="/certifications" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">All Certifications →</a>
+        <a href="/lab-testing" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-white !py-2 !px-5 !text-sm">Lab Testing →</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} subtitle="Common questions about NSF Certified for Sport manufacturing." />
+  <CTASection headline="Ready to Certify Your Product for Sport?" subheadline="Join 270+ products manufactured in our NSF Certified for Sport facility. Get a quote today." />
+</BaseLayout>
